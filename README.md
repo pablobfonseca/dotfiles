@@ -9,9 +9,8 @@
 | ------------------ | ------------------------------ | ------------------------------------ |
 | **Shell**          | zsh + starship prompt          | `zsh/`, `starship/`                  |
 | **Editor**         | Neovim (lazy.nvim)             | `nvim/`                              |
-| **Terminal**       | Ghostty, Alacritty, WezTerm    | `ghostty/`, `alacritty/`, `wezterm/` |
+| **Terminal**       | Ghostty                        | `ghostty/`                           |
 | **Multiplexer**    | tmux + tpm                     | `tmux/`, `tmuxinator/`               |
-| **Window Manager** | AeroSpace                      | `aerospace/`                         |
 | **Git**            | git + lazygit + delta          | `git/`, `lazygit/`                   |
 | **AI**             | Claude Code, Codex, Gemini CLI | `claude/`, `codex/`, `gemini/`       |
 | **macOS**          | Hammerspoon, Karabiner         | `hammerspoon/`, `karabiner/`         |
@@ -26,8 +25,8 @@
 **Cyberpunk Storm** across the stack:
 
 - Neovim, tmux, Ghostty, starship prompt, Claude Code powerline
-- Alacritty, WezTerm, lazygit use **Tokyo Night** as secondary theme
-- Fonts: **IosevkaTerm Nerd Font** (terminals) / **JetBrainsMono Nerd Font** (Alacritty)
+- lazygit uses **Tokyo Night** as secondary theme
+- Fonts: **IosevkaTerm Nerd Font** (terminals)
 
 ## Neovim
 
@@ -68,12 +67,12 @@ npm install -g --prefix ~/.local @pablobfonseca/claude-cyberpunk-powerline
 
 ## Codex
 
-Codex is an oracle here, not a job runner: `/ask-codex`, and `/fable-plan`'s `--council` and `--critics`, consult it read-only (`claude/docs/oracle-agents.md`). The setup is a global `AGENTS.md`, conservative CLI defaults in `config.toml`, and the general skills under `skills/` (codebase-design, diagnosing-bugs, domain-modeling, front-end-testing, functional, handoff, neovim-lua, typescript-strict), copies of their `claude/skills/` originals where one exists. `rules/default.rules` lets `gh` run without an approval prompt. Codex finds each skill and the rules file through a symlink in `~/.codex/` (`~/.codex/skills/<name>`, `~/.codex/rules/default.rules`), made by hand on each machine. Merge any local `~/.codex/rules/default.rules` into the dotfiles copy first, since `-f` replaces it; `-n` keeps a rerun from nesting a link inside an existing skill directory. The queue command copies, the custom agents and the claudeos hook registrations went with the Codex executor (ClaudeOS q424).
+Codex is an oracle here, not a job runner: `/ask-codex`, and `/fable-plan`'s `--council` and `--critics`, consult it read-only (`claude/docs/oracle-agents.md`). The setup is a global `AGENTS.md`, conservative CLI defaults in `config.toml`, and the general skills under `skills/` (codebase-design, diagnosing-bugs, domain-modeling, front-end-testing, functional, handoff, neovim-lua, typescript-strict), copies of their `claude/skills/` originals where one exists. `rules/default.rules` lets `gh` run without an approval prompt. Codex finds each skill and the rules file through a symlink in `~/.codex/` (`~/.codex/skills/<name>`, `~/.codex/rules/default.rules`), declared in `dotfiles.toml`. `dotfiles update` makes the missing ones once one Codex link exists, and it leaves a real file alone, so merge any local `~/.codex/rules/default.rules` into the dotfiles copy and delete it first. On a new machine, make the first link by hand: The queue command copies, the custom agents and the claudeos hook registrations went with the Codex executor (ClaudeOS q424).
 
 ```bash
 mkdir -p ~/.codex/skills ~/.codex/rules
-for s in ~/.dotfiles/codex/skills/*/; do ln -sfn "${s%/}" ~/.codex/skills/"$(basename "$s")"; done
-ln -sfn ~/.dotfiles/codex/rules/default.rules ~/.codex/rules/default.rules
+ln -sfn ~/.dotfiles/codex/AGENTS.md ~/.codex/AGENTS.md
+dotfiles update
 ```
 
 ## Gemini CLI
@@ -90,21 +89,23 @@ Using the [dotfiles-installer](https://github.com/pablobfonseca/dotfiles-install
 
 ```sh
 # Install everything
-dotfiles-installer install
+dotfiles install
 
 # Interactive mode — pick which tools to set up
-dotfiles-installer install -i
+dotfiles install -i
 
 # Install a specific tool
-dotfiles-installer install nvim
+dotfiles install nvim
 
 # Check what's installed
-dotfiles-installer status
+dotfiles status
 
 # Preview without executing
-dotfiles-installer install -n
+dotfiles install -n
 ```
 
 The installer clones this repo to `~/.dotfiles`, creates symlinks to `~/.config/` and `~/`, and optionally runs `brew bundle` for dependencies.
 
 **Managed tools:** Homebrew, Neovim, zsh, git, tmux, starship, Ghostty, Karabiner, Cyberpunk Theme
+
+Every link is declared in `dotfiles.toml` at the repo root (the private repo has its own). `dotfiles install` sets up the managed tools above. Every other entry (claude, codex, gemini, atuin, bat, btop, yazi, gh-dash, devdeck, hammerspoon, lazygit) is refreshed by `dotfiles update` once one of its links exists, so on a new machine link one destination of each by hand first. `dotfiles status` lists every link and its state.
