@@ -1,0 +1,100 @@
+version = 1
+brewfile = "homebrew/Brewfile"
+
+[[tool]]
+name = "Zsh"
+links = [
+  { src = "zsh/zshrc", dest = "~/.zshrc" },
+  { src = "zsh/zprofile", dest = "~/.zprofile" },
+  { src = "zsh/zlogin", dest = "~/.zlogin" },
+]
+
+[[tool]]
+name = "Git Config"
+links = [
+  { src = "git/gitconfig", dest = "~/.gitconfig" },
+  { src = "git/gitignore", dest = "~/.gitignore" },
+  { src = "git/global_ignore", dest = "~/.global_ignore" },
+  { src = "git/gitmessage", dest = "~/.gitmessage" },
+]
+
+[[tool]]
+name = "Neovim"
+links = [{ src = "nvim", dest = "~/.config/nvim" }]
+
+[[tool]]
+name = "Ghostty"
+links = [{ src = "ghostty", dest = "~/.config/ghostty" }]
+
+[[tool]]
+name = "Starship"
+links = [{ src = "starship/starship.toml", dest = "~/.config/starship.toml" }]
+
+[[tool]]
+name = "Tmux"
+links = [{ src = "tmux", dest = "~/.config/tmux" }]
+
+[[tool]]
+name = "Tmuxinator"
+links = [{ src = "tmuxinator", dest = "~/.config/tmuxinator" }]
+
+[[tool]]
+name = "Karabiner-Elements"
+links = [{ src = "karabiner", dest = "~/.config/karabiner" }]
+
+[[tool]]
+name = "claude"
+links = [
+  { src = "claude/CLAUDE.md", dest = "~/.claude/CLAUDE.md" },
+  { src = "claude/agents", dest = "~/.claude/agents" },
+  { src = "claude/commands", dest = "~/.claude/commands" },
+  { src = "claude/docs", dest = "~/.claude/docs" },
+  { src = "claude/hooks", dest = "~/.claude/hooks" },
+  { src = "claude/skills", dest = "~/.claude/skills" },
+]
+
+[[tool]]
+name = "codex"
+links = [
+  { src = "codex/AGENTS.md", dest = "~/.codex/AGENTS.md" },
+  { src = "codex/config.toml", dest = "~/.codex/config.toml" },
+  { src = "codex/rules/default.rules", dest = "~/.codex/rules/default.rules" },
+  { src = "codex/skills", dest = "~/.codex/skills", children = true },
+]
+
+[[tool]]
+name = "gemini"
+links = [{ src = "gemini/settings.json", dest = "~/.gemini/settings.json" }]
+
+[[tool]]
+name = "atuin"
+links = [{ src = "atuin", dest = "~/.config/atuin" }]
+
+[[tool]]
+name = "bat"
+links = [{ src = "bat", dest = "~/.config/bat" }]
+post = [["bat", "cache", "--build"]]
+
+[[tool]]
+name = "btop"
+links = [{ src = "btop", dest = "~/.config/btop" }]
+
+[[tool]]
+name = "yazi"
+links = [{ src = "yazi", dest = "~/.config/yazi" }]
+
+[[tool]]
+name = "gh-dash"
+links = [{ src = "gh-dash/config.yml", dest = "~/.config/gh-dash/config.yml" }]
+
+[[tool]]
+name = "devdeck"
+links = [{ src = "devdeck/devdeck.toml", dest = "~/.config/devdeck/devdeck.toml" }]
+
+[[tool]]
+name = "hammerspoon"
+links = [{ src = "hammerspoon/init.lua", dest = "~/.hammerspoon/init.lua" }]
+
+[[tool]]
+name = "lazygit"
+links = [{ src = "lazygit/config.yml", dest = "~/.config/lazygit/config.yml" }]
