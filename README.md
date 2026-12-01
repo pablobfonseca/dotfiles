@@ -108,4 +108,4 @@ The installer clones this repo to `~/.dotfiles`, creates symlinks to `~/.config/
 
 **Managed tools:** Homebrew, Neovim, zsh, git, tmux, starship, Ghostty, Karabiner, Cyberpunk Theme
 
-Every link is declared in `dotfiles.toml` at the repo root (the private repo has its own). `dotfiles install` sets up the managed tools above. Every other entry (claude, codex, gemini, atuin, bat, btop, yazi, gh-dash, devdeck, hammerspoon, lazygit) is refreshed by `dotfiles update` once one of its links exists, so on a new machine link one destination of each by hand first. `dotfiles status` lists every link and its state.
+Every link is declared in `dotfiles.toml` at the repo root (the private repo has its own). `dotfiles install` sets up the managed tools above. Every other entry (claude, codex, gemini, atuin, bat, btop, yazi, devdeck, hammerspoon, lazygit) is refreshed by `dotfiles update` once one of its links exists, so on a new machine link one destination of each by hand first. `dotfiles status` lists every link and its state.

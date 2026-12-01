@@ -84,10 +84,6 @@ name = "yazi"
 links = [{ src = "yazi", dest = "~/.config/yazi" }]
 
 [[tool]]
-name = "gh-dash"
-links = [{ src = "gh-dash/config.yml", dest = "~/.config/gh-dash/config.yml" }]
-
-[[tool]]
 name = "devdeck"
 links = [{ src = "devdeck/devdeck.toml", dest = "~/.config/devdeck/devdeck.toml" }]
 
