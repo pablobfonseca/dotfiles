@@ -13,6 +13,7 @@ Files matching security-sensitive patterns were likely edited in this session. B
 1. **Check if any edited files touch auth, API, middleware, or sensitive data:**
    - Paths matching: `**/auth/**`, `**/api/**`, `**/middleware/**`, `**/routes/**`, `**/controllers/**`
    - Files containing: password, token, session, login, signup, credential, secret, cookie, jwt, oauth, permission, role, encryption, hash, sanitize
+   - CLI or TUI code that passes outside text to another program (`exec`, `tmux`, `gh`, `git`), into a file path or onto the terminal, or that writes state or credential files
 
 2. **If yes** — you MUST run the `security-reviewer` agent before committing or completing work. Do not skip this step.
 

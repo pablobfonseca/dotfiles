@@ -11,7 +11,7 @@
 - Superpowers plugin provides: TDD, planning, debugging, verification
 
 ### Agents = Autonomous Workers I Invoke
-- **security-reviewer**: Audits code for OWASP vulnerabilities and secrets
+- **security-reviewer**: Audits code for OWASP vulnerabilities, CLI and TUI weaknesses and secrets
 - **database-reviewer**: Reviews SQL, schema design, indexing, RLS
 - **Explore**: Read-only search across many files, returns the conclusion
 - **neovim-lua**: Neovim config, plugins, colorschemes, Lua
@@ -32,7 +32,7 @@ Pick by primary task type. When two match, prefer the more specific one.
 ## Auto-Invoke Guidelines
 
 **Claude should auto-invoke:**
-- `security-reviewer` after writing auth, user input handling, API endpoints, or payment code
+- `security-reviewer` after writing auth, user input handling, API endpoints, or payment code, or CLI/TUI code that passes outside text to another program, a file path or the terminal, or that writes state or credential files
 - `database-reviewer` after writing migrations or complex queries
 
 ## Parallel Invocation

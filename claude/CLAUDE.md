@@ -63,7 +63,7 @@ Work is done only when ALL of these hold. State which checks you ran; never clai
 1. The verifiable goal from Working Principles is met and you exercised the affected flow yourself: run the app/tests, hit the endpoint, render the page. Typecheck or compile passing alone is not verification.
 2. The repo's own checks pass: run lint/typecheck, plus the tests covering the affected area. Full suite only if it's fast or the change is wide. Find the commands in package.json, Makefile, or CI config.
 3. The diff is surgical: no unrelated reformatting, no leftover debug logs, backups, or TODO stubs.
-4. Security-sensitive changes (auth, access scoping, user input handling, API endpoints) passed a `security-reviewer` run.
+4. Security-sensitive changes (auth, access scoping, user input handling, API endpoints, CLI or TUI code that passes outside text to another program, a file path or the terminal, or that writes state or credential files) passed a `security-reviewer` run.
 5. You reported: what changed, what you verified and how, anything you're still unsure about, and any decision you made that the ask left open.
 
 If a check can't run (no test suite, needs my credentials), say so explicitly instead of skipping silently.
@@ -88,7 +88,7 @@ If a check can't run (no test suite, needs my credentials), say so explicitly in
 
 - Delegate Neovim and Lua work to `neovim-lua`, Python implementation to `python-pro`, and broad code searches to `Explore`; skip delegation for trivial edits, quick reads, and simple searches.
 - UI/UX work → `ui-ux-pro-max` skill + the `taste-skill` skill together; for a specific aesthetic (minimalist, brutalist, soft), take the style from `ui-ux-pro-max`'s catalog.
-- Changes touching auth, access scoping, user input handling, or API endpoints → run `security-reviewer` before reporting done.
+- Changes touching auth, access scoping, user input handling, or API endpoints, or CLI/TUI code that passes outside text to another program, a file path or the terminal, or that writes state or credential files → run `security-reviewer` before reporting done.
 - Migrations or complex SQL → run `database-reviewer` before reporting done.
 
 ## Environment
