@@ -87,7 +87,7 @@ If a check can't run (no test suite, needs my credentials), say so explicitly in
 ## Agent Delegation
 
 - Delegate Neovim and Lua work to `neovim-lua`, Python implementation to `python-pro`, and broad code searches to `Explore`; skip delegation for trivial edits, quick reads, and simple searches.
-- UI/UX work → `ui-ux-pro-max` skill + the `taste-skill` skill together; for a specific aesthetic (minimalist, brutalist, soft), take the style from `ui-ux-pro-max`'s catalog.
+- UI/UX work → `ui-ux-pro-max` skill + the `taste-skill` skill together; for a specific aesthetic (minimalist, brutalist, soft), take the style from `ui-ux-pro-max`'s catalog. In an `/implement-plan` build under a design file, `ui-ux-pro-max` only: see `~/.claude/docs/design-file.md`.
 - Changes touching auth, access scoping, user input handling, or API endpoints, or CLI/TUI code that passes outside text to another program, a file path or the terminal, or that writes state or credential files → run `security-reviewer` before reporting done.
 - Migrations or complex SQL → run `database-reviewer` before reporting done.
 
