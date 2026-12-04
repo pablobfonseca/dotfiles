@@ -1,6 +1,6 @@
 # Design file
 
-A repo's design file is its design system, committed at the repo root as `design/README.md` and `design/tokens.json`. `/fable-plan` and `/implement-plan` read it so that UI work follows the project's own decisions and not a default look. A repo with no `design/README.md` has no design file, and nothing in this doc applies to it.
+A repo's design file is its design system, committed at the repo root as `design/README.md` and `design/tokens.json`. `/fable-plan` and `/implement-plan` read it so that UI work follows the project's own decisions and not a default look. A repo with no `design/README.md` has no design file, and nothing in this doc applies to it. `/design-direction <Project>` writes one.
 
 ## The files
 
