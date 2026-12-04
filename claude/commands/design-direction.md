@@ -9,13 +9,13 @@ Set the design direction of project `$ARGUMENTS`: render three directions as art
 
 Each stop below writes nothing.
 
-- No argument: list `projects/` and stop.
+- No argument: list `projects/` and stop. An argument that does not match `^[A-Za-z0-9][A-Za-z0-9._-]*$`, or holds `..`, is no project name: say so and stop.
 - `projects/$ARGUMENTS.md`: the note. Missing: say so and stop.
 - `git rev-parse --show-toplevel`: the repo root. A failure means the cwd is not a checkout: say to run the command in the project's checkout and stop.
 - `git remote get-url origin`: when it prints a URL and the note has a `repo:` key, the two name the same `owner/name`, or stop and name both. No origin is not a stop (section 5 handles it).
 - `git status --porcelain`: any output is a dirty tree. Name the files and stop.
 - `git branch --list design-direction`: any output means an earlier run left an unpushed branch. Say so, say that merging or deleting it clears the way, and stop.
-- When origin exists, `git ls-remote --heads origin design-direction`: a non-zero exit stops, with its stderr line. Any output means an earlier run left a pushed branch. Name it, say that merging or deleting it clears the way, and stop.
+- When origin exists, `git ls-remote --heads origin design-direction`: a non-zero exit stops, with its stderr line. Any output means an earlier run left a pushed branch. Name it, say that deleting it on origin clears the way, and stop.
 - `~/.claude/docs/design-file.md`, **The files**: the shape of the two files this command writes.
 - `design/README.md` at the repo root: when it exists, the project has a design file. Read it and `design/tokens.json`, say so in one line and ask whether to replace it. Anything but a yes stops.
 - The checkout's `CLAUDE.md` and `CONTEXT.md`, each when present.
@@ -65,7 +65,7 @@ Give the canvas link (or the paths), then ask: `Pick A, B or C, or say what to c
 
 Find the base. The repo **has a remote base** when section 1 found an origin and `git ls-remote --heads origin` exits 0 and prints at least one line. A non-zero exit stops, with its stderr line. A new project whose first commit was never pushed has none.
 
-- With a remote base: `git fetch origin`, then `gh repo view --json defaultBranchRef --jq .defaultBranchRef.name` prints `<default>`, then `git switch -c design-direction --no-track origin/<default>`.
+- With a remote base: `git fetch origin`, then `gh repo view <owner/name> --json defaultBranchRef --jq .defaultBranchRef.name` prints `<default>`, with `<owner/name>` cut from `git remote get-url origin`, then `git switch -c design-direction --no-track origin/<default>`.
 - With none: `git switch -c design-direction`, which branches from the current commit.
 
 Write the two files at the repo root with the Write tool, as `~/.claude/docs/design-file.md`, **The files**, defines them:
@@ -81,9 +81,9 @@ Check them, each as one plain call:
 
 Then `git add design/README.md design/tokens.json` and `git commit -m "design: the design file (<direction name>)"`.
 
-With a remote base: `git push -u origin design-direction`, then `gh pr create --assignee @me --title "Design file: <direction name>" --body-file <file>`. Write the body with the Write tool to a file in the session's scratchpad directory. It says which direction was picked and its one sentence, names the two that were not, gives the canvas link, and says that no app code changed. With none: no push and no PR.
+With a remote base: `git push -u origin design-direction`, then `gh pr create --repo <owner/name> --assignee @me --title "Design file: <direction name>" --body-file <file>`. Write the body with the Write tool to a file in the session's scratchpad directory. It says which direction was picked and its one sentence, names the two that were not, gives the canvas link, and says that no app code changed. With none: no push and no PR.
 
-A failed push or a failed `gh pr create` is reported with its stderr line and stops the command, with the local branch kept.
+A failed push or a failed `gh pr create` is reported with its stderr line. Run `git switch -`, keep the local branch and end the command.
 
 Last, `git switch -` returns to the branch the session started on. After `gh pr create` prints a URL, `git branch -D design-direction` removes the local branch, so a later run can start. A branch with no PR stays: it holds the only copy.
 
