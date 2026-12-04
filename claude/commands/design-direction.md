@@ -15,6 +15,7 @@ Each stop below writes nothing.
 - `git remote get-url origin`: when it prints a URL and the note has a `repo:` key, the two name the same `owner/name`, or stop and name both. No origin is not a stop (section 5 handles it).
 - `git status --porcelain`: any output is a dirty tree. Name the files and stop.
 - `git branch --list design-direction`: any output means an earlier run left an unpushed branch. Say so, say that merging or deleting it clears the way, and stop.
+- When origin exists, `git ls-remote --heads origin design-direction`: a non-zero exit stops, with its stderr line. Any output means an earlier run left a pushed branch. Name it, say that merging or deleting it clears the way, and stop.
 - `~/.claude/docs/design-file.md`, **The files**: the shape of the two files this command writes.
 - `design/README.md` at the repo root: when it exists, the project has a design file. Read it and `design/tokens.json`, say so in one line and ask whether to replace it. Anything but a yes stops.
 - The checkout's `CLAUDE.md` and `CONTEXT.md`, each when present.
@@ -36,7 +37,7 @@ Draft three directions, lettered A, B and C. Each has a name of two or three wor
 - Any two directions differ in at least two of: the font pairing, a light or dark ground, the density, the radius.
 - Every direction fits the product the note describes.
 
-Show the screen and the three directions in one message, one line per direction, and wait. Apply any correction the user gives. Go on when the user says to.
+Show the screen and the three directions in one message, one line per direction, and wait. When the note has no `repo:` key, name the repo root in that message and ask the user to confirm it is this project's checkout. Apply any correction the user gives. Go on when the user says to.
 
 ## 3. Render
 
@@ -62,7 +63,7 @@ Give the canvas link (or the paths), then ask: `Pick A, B or C, or say what to c
 
 ## 5. Write
 
-Find the base. The repo **has a remote base** when section 1 found an origin and `git ls-remote --heads origin` prints at least one line. A new project whose first commit was never pushed has none.
+Find the base. The repo **has a remote base** when section 1 found an origin and `git ls-remote --heads origin` exits 0 and prints at least one line. A non-zero exit stops, with its stderr line. A new project whose first commit was never pushed has none.
 
 - With a remote base: `git fetch origin`, then `gh repo view --json defaultBranchRef --jq .defaultBranchRef.name` prints `<default>`, then `git switch -c design-direction --no-track origin/<default>`.
 - With none: `git switch -c design-direction`, which branches from the current commit.
@@ -82,7 +83,9 @@ Then `git add design/README.md design/tokens.json` and `git commit -m "design: t
 
 With a remote base: `git push -u origin design-direction`, then `gh pr create --assignee @me --title "Design file: <direction name>" --body-file <file>`. Write the body with the Write tool to a file in the session's scratchpad directory. It says which direction was picked and its one sentence, names the two that were not, gives the canvas link, and says that no app code changed. With none: no push and no PR.
 
-Last, `git switch -` returns to the branch the session started on. After a push, `git branch -D design-direction` then removes the local branch, so a later run can start. A branch that was not pushed stays: it holds the only copy.
+A failed push or a failed `gh pr create` is reported with its stderr line and stops the command, with the local branch kept.
+
+Last, `git switch -` returns to the branch the session started on. After `gh pr create` prints a URL, `git branch -D design-direction` removes the local branch, so a later run can start. A branch with no PR stays: it holds the only copy.
 
 ## 6. Offer
 
