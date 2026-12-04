@@ -71,4 +71,6 @@ The text is the item's end state alone, single-quoted (a `'` in it is written `'
 
 ## 6. Report
 
-One line per section written and one per `^qN` added, nothing else.
+One line per section written and one per `^qN` added.
+
+Then, only when the cwd is a git checkout whose root has no `design/README.md` and the note's `## Current state` bullet names a stack with an interface a user sees in a browser or an app view, ask in one line: `Run /design-direction $ARGUMENTS now to pick this project's look?` On a yes, invoke the `design-direction` skill with `$ARGUMENTS` in this session. Anything else ends the command. A CLI, a library or a TUI gets no offer.
