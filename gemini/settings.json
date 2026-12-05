@@ -3,5 +3,9 @@
     "auth": {
       "selectedType": "gemini-api-key"
     }
+  },
+  "general": {
+    "enableAutoUpdate": true,
+    "enableAutoUpdateNotification": true
   }
 }
