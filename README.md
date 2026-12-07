@@ -48,7 +48,7 @@ Prefix: `C-a` | Vi mode | [Cyberpunk theme](https://github.com/pablobfonseca/cyb
 
 ## Claude Code
 
-5 agents (security-reviewer, database-reviewer, Explore, neovim-lua, python-pro), 13 plugins (4 LSP servers, superpowers, frontend-design, dev-browser, ast-grep, reflexion), auto-format hooks for TypeScript.
+6 agents (security-reviewer, database-reviewer, Explore, neovim-lua, python-pro, design-reviewer), 13 plugins (4 LSP servers, superpowers, frontend-design, dev-browser, ast-grep, reflexion), auto-format hooks for TypeScript.
 
 `make check` runs the hook syntax check (`bash -n` on `claude/hooks/*.sh`), the guard suite and the `claude/` and `gemini/` settings JSON check; CI runs it on every push to `master` and every PR.
 
