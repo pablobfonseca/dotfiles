@@ -56,8 +56,10 @@ User-scope MCP servers live in `~/.claude.json` (runtime state, not versioned). 
 
 ```bash
 claude mcp add --scope user metabase --transport http https://metabase.tribemap.ai/api/metabase-mcp
-claude mcp add --scope user chrome-devtools -- npx chrome-devtools-mcp@latest
+claude mcp add --scope user chrome-devtools -- npx chrome-devtools-mcp@latest --isolated --headless
 ```
+
+`--isolated` gives each session's server its own temporary Chrome profile, so two sessions never wait on one profile lock, and `--headless` keeps a design review from opening a window.
 
 The status line runs `claude-cyberpunk-powerline` from `~/.local/bin` rather than through `npx`, so install it once per machine (and again if the status line goes blank):
 
