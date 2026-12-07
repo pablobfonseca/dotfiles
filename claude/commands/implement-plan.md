@@ -84,6 +84,7 @@ No second reviewer is dispatched after the fix pass: the rerun checks answer for
    - An ambiguous requirement surfaces mid-phase.
    - A security-sensitive decision (auth, access scoping, user input, secrets) is not spelled out in the plan.
    - A branch-review finding (see **Branch review**) that you judge wrong, whose fix would change the plan's approach or a decision the plan records, or that is security-sensitive and not spelled out in the plan.
+   - A design review (see `~/.claude/docs/design-file.md`, **Reviewing**) whose `**Review:**` line does not parse or names a URL that is not local, or one that answers `disposition: rebuild`.
    - The branch lookup in step 2 cannot land on one branch: `ls-remote` lists two or more refs, `git switch` refuses (a dirty tree, or the branch is checked out in another worktree on this machine), `git pull --ff-only` refuses, or the plan has ticked boxes and origin has no branch for it (a tick is written only after a push, so the vault and origin disagree).
    - A dependency install in step 2 fails, or leaves a lockfile modified in `git status`. Never commit the lockfile change: it is a dependency change the plan did not ask for.
    - The plan's `repo:` is not this checkout's origin (step 1). Name both repos and stop: the fix is a relaunch in the right checkout (in claudeos, the launch overlay's `repo:` field), never an edit of the other repo from here.
@@ -111,3 +112,4 @@ No second reviewer is dispatched after the fix pass: the rerun checks answer for
 - No scope beyond the plan: no drive-by refactors, no extra features.
 - Before changing a function's signature, return value or exported name, or deleting a symbol, find its uses as `~/.claude/docs/lsp-blast-radius.md` says. A use the plan does not name is the "Reality deviates from the plan" trigger.
 - A plan that carries a `**Design:**` line is built as `~/.claude/docs/design-file.md`, **Building**, says, starting before the first task.
+- A plan that carries a `**Review:**` line gets the design review `~/.claude/docs/design-file.md`, **Reviewing**, describes: in step 4, after the merge and before the branch review, with its `## Design review` section in the PR body right before `## Post-deploy`. A plan without the line gets none.

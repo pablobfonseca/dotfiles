@@ -16,6 +16,7 @@
 - **Explore**: Read-only search across many files, returns the conclusion
 - **neovim-lua**: Neovim config, plugins, colorschemes, Lua
 - **python-pro**: Python implementation
+- **design-reviewer**: Reviews rendered web pages for craft and against the design file, read-only
 
 ## Agent Routing Table
 
@@ -28,6 +29,7 @@ Pick by primary task type. When two match, prefer the more specific one.
 | Broad read-only code search | Explore |
 | Security audit | security-reviewer |
 | SQL, schema, indexes, migrations | database-reviewer |
+| Review of a running web page's look | design-reviewer |
 
 ## Auto-Invoke Guidelines
 
