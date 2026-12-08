@@ -34,7 +34,7 @@ First load the tools with ToolSearch: `select:mcp__chrome-devtools__new_page,mcp
 
 For each route, in this order:
 
-1. `new_page` with the URL joined with the route, `background` true. Then `evaluate_script` to read `location.origin`. When it is not the brief's origin, `close_page` and answer `disposition: recapture` with `reason: <route> left the origin` and nothing else.
+1. `new_page` with the URL joined with the route, `background` true. Then `evaluate_script` to read `location.href` and `location.origin`. When `new_page` fails with a `net::ERR_` error, or the href starts with `chrome-error:`, the route did not load: `close_page` if `new_page` left a page open, and answer `disposition: recapture` with `reason: <route> at load: a browser error page, <the net::ERR_ code, or the href when no code shows>` and nothing else. When the page loaded and its origin is not the brief's, `close_page` and answer `disposition: recapture` with `reason: <route> left the origin` and nothing else.
 2. `emulate` with viewport `390x844x1,mobile,touch`, then `take_screenshot` with format `jpeg` and `fullPage` true.
 3. In the `craft` pass only: `lighthouse_audit` with `mode` `snapshot` and `device` `mobile`. Read only its accessibility failures.
 4. `evaluate_script` with `waitForStableDom` false, to read what the pass needs: `innerWidth`, `document.documentElement.scrollWidth`, and for the visible text and controls their bounding box and their computed `color`, `background-color`, `font-family`, `font-size`, `font-weight`, `line-height`, `border-radius`, `padding` and `gap`.
@@ -65,7 +65,7 @@ Do not repeat a craft defect: this pass judges only the design file. Finding IDs
 
 The first line is the disposition. The word is derived, never felt:
 
-- `disposition: recapture` when check 0 failed, a tool refused, the brief is incomplete or its URL or a route is not a local path, or a route left the origin. Then one `reason:` line and nothing else.
+- `disposition: recapture` when check 0 failed, a tool refused, the brief is incomplete or its URL or a route is not a local path, a route did not load, or a route left the origin. Then one `reason:` line and nothing else.
 - `disposition: rebuild` in `craft` or `design` when more than 8 findings are P0 or P1.
 - `disposition: fix` in `craft` or `design` when at least one finding is P0, P1 or P2. In `verdict`, when a P0 or P1 finding is `partly fixed` or `still open`, or a regression is P0 or P1.
 - `disposition: ship` otherwise.
