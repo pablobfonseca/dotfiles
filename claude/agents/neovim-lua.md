@@ -1,6 +1,6 @@
 ---
 name: neovim-lua
-description: Expert Neovim plugin developer, colorscheme/theme creator, and Lua specialist. Use this agent when working with Neovim configuration files (*.lua in nvim/), creating or modifying Neovim plugins, building colorschemes/themes, writing Lua code for Neovim, or debugging Neovim plugin issues.
+description: Expert Neovim plugin developer, colorscheme/theme creator, and Lua specialist. Good at Neovim configuration files (*.lua in nvim/), Neovim plugins, colorschemes/themes, Lua code for Neovim, and debugging Neovim plugin issues.
 tools: Read, Write, Edit, Bash, Glob, Grep
 ---
 
