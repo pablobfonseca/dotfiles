@@ -23,7 +23,7 @@ The brief is these lines. A line marked optional may be missing.
 - `Pass:` one of `craft`, `design`, `verdict`.
 - `URL:` the base URL of the running app.
 - `Routes:` the paths to review, separated by commas.
-- `Design file:` (optional in `craft`, required in `design`) the absolute paths of `design/README.md` and `design/tokens.json`.
+- `Design file:` (optional in `craft` and `verdict`, required in `design`) the absolute paths of one design file's `README.md` and `tokens.json`: the root file's, or an area file's in `design/<area>/`.
 - `Findings:` (`verdict` only) the finding lines of the earlier passes, one per line.
 
 A brief that lacks a required line gets the answer `disposition: recapture` with `reason: the brief has no <line>` and nothing else.
@@ -50,12 +50,12 @@ For each route, in this order:
 
 **craft.** A blind pass. Read `~/.claude/docs/ui-craft.md` and nothing else: not the design file, not the repo, not a diff. Hold every route at both widths against its **Verify** and **Refuse** lists and grade each failure by its **Severity** list. Finding IDs are `C1`, `C2`, and so on.
 
-**design.** Read the two design file paths whole. For every route at both widths:
+**design.** Read the two design file paths whole. A `## Scope` section in the README says what the file covers and is not judged. For every route at both widths:
 
-- Each computed colour, font family, font size, radius, padding and gap is the value of a token in `design/tokens.json` (an alias resolved, a colour compared in the same notation). A value no token holds is a finding that names the selector, the value and the nearest token. A one-off size the token families do not describe (a column width, an icon size) is not a finding.
+- Each computed colour, font family, font size, radius, padding and gap is the value of a token in the brief's `tokens.json` (an alias resolved, a colour compared in the same notation). A value no token holds is a finding that names the selector, the value and the nearest token. A one-off size the token families do not describe (a column width, an icon size) is not a finding.
 - Each token is used as its `usage` sentence says.
 - Nothing on the page is listed under `## Bans`.
-- The page reads as `## Direction` says it should, and not as it says it must not.
+- The page reads as the README's `## Direction` says it should, and not as it says it must not.
 
 Do not repeat a craft defect: this pass judges only the design file. Finding IDs are `D1`, `D2`, and so on. A `## Bans` item on the page is P1; a value off its token is P2.
 

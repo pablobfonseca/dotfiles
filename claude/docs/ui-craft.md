@@ -2,7 +2,7 @@
 
 What the `design-reviewer` agent holds a rendered app screen against in its `craft` pass. It is a floor, not a style: a screen can pass every line and still be dull. Adapted from the craft floor of Impeccable (pbakaus/impeccable, Apache 2.0, commit 9138cec), cut down to app screens and to what a browser can measure.
 
-A repo's design file outranks this list. Something `design/README.md` names in `## Direction` is allowed even when **Refuse** lists it, and the `design` pass, not this one, judges the design file.
+A repo's design file outranks this list. Something the governing design file names in `## Direction` is allowed even when **Refuse** lists it, and the `design` pass, not this one, judges the design file.
 
 ## Verify
 
