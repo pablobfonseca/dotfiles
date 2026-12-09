@@ -14,22 +14,29 @@
 - **security-reviewer**: Audits code for OWASP vulnerabilities, CLI and TUI weaknesses and secrets
 - **database-reviewer**: Reviews SQL, schema design, indexing, RLS
 - **Explore**: Read-only search across many files, returns the conclusion
-- **neovim-lua**: Neovim config, plugins, colorschemes, Lua
-- **python-pro**: Python implementation
+- **neovim-lua** (optional): Neovim config, plugins, colorschemes, Lua
+- **python-pro** (optional): Python implementation
 - **design-reviewer**: Reviews rendered web pages for craft and against the design file, read-only
 
-## Agent Routing Table
+## Gates
 
-Pick by primary task type. When two match, prefer the more specific one.
+Required runs. **Auto-Invoke Guidelines** says when `security-reviewer` and `database-reviewer` fire.
 
 | Task | Agent |
 | --- | --- |
-| Python implementation | python-pro |
-| Neovim config, plugins, colorschemes, Lua | neovim-lua |
-| Broad read-only code search | Explore |
 | Security audit | security-reviewer |
 | SQL, schema, indexes, migrations | database-reviewer |
 | Review of a running web page's look | design-reviewer |
+
+## Optional specialists
+
+Use one when a separate context helps, such as a long task that would crowd the session. The file's language alone is not a reason. The session decides and does not ask the user.
+
+| Task | Agent |
+| --- | --- |
+| Broad read-only code search | Explore |
+| Python implementation | python-pro |
+| Neovim config, plugins, colorschemes, Lua | neovim-lua |
 
 ## Auto-Invoke Guidelines
 
