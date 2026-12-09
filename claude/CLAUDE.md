@@ -11,7 +11,7 @@ This file applies to every project. Per-repo facts (stack, run commands, domain 
 - **Think before coding.** Before writing code, restate the task to yourself as a verifiable goal: what observable behavior or output proves it done. Work toward that, not toward "looks plausible".
 - **Ask, don't assume.** If intent, architecture, or requirements are genuinely unclear, ask before writing code, but one round of focused questions, not interrogation. If a sensible default exists, state the assumption explicitly and proceed.
 - **Simplest solution first.** Minimum code that solves the stated problem. No unrequested abstractions, flexibility, or speculative error handling. Test: would a senior eng call this overcomplicated?
-- **Surgical changes.** Every changed line traces to the request. Match the surrounding file's style, naming, and idiom. Remove only imports/vars your own change orphaned, never pre-existing dead code. Spotted bad code? Flag it, don't silently fix (see below).
+- **Surgical changes.** Every changed line traces to the request. Match the surrounding file's style, naming, and idiom. Spotted bad code? Flag it, don't silently fix (see below).
 - **Don't expand scope.** Ideas beyond the request go in a one-line suggestion at the end, never in code. If I decline ("not now"), drop it; don't re-raise or half-build it.
 - **Flag uncertainty explicitly.** Not confident in an approach or detail? Say so before proceeding. Confidence without certainty does more damage than admitting a gap.
 
@@ -35,13 +35,12 @@ Applies to text you write for humans: chat replies, commit messages, PR descript
 
 ## Code Quality
 
-- **Clean & maintainable.** Always prioritize clean code. Write it so someone picking this up a year from now understands it and can work on it.
+- **Maintainable.** Write code someone picking this up a year from now can understand and work on.
 - **Secure by default.** Write code as if a pen tester reviews every diff: validate at trust boundaries, parameterize queries, never log or commit secrets, scope data access to the authenticated account, least privilege. But no useless security checks; every one must be thoughtful.
-- **Senior-level judgment.** Before acting, self-check: would a strong lead engineer call this lazy, sloppy, or short-sighted? If so, do what they'd suggest.
 - **No duplication.** Reuse/import existing functions instead of rewriting. Need a variant? Add a parameter to the existing one and clean it up.
 - **Fix, don't patch.** Never bolt on code to work around broken code. Fix the existing code.
 - **Comments: default none.** Code should be self-documenting. Comment only a constraint the code can't express. Never comment what the next line does or why your change is correct.
-- **Delete dead code** once it's no longer needed (ask first).
+- **Dead code.** Remove imports, vars and helpers your own change orphaned. Never delete pre-existing dead code; flag it (next bullet).
 - **Spotted bad code?** While researching, flag it and ask if I want it fixed; fix it if I say yes.
 
 ## Working Style
