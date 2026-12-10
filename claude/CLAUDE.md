@@ -95,6 +95,7 @@ If a check can't run (no test suite, needs my credentials), say so explicitly in
 
 - Shell is **zsh**: unmatched globs hard-fail (`no matches found`). Quote glob args (`--include='*.go'`) or prefer `rg`/`fd` over bare globs.
 - `~/.claude/{CLAUDE.md,agents,commands,skills,docs,hooks,scripts}` are symlinks into `~/.dotfiles/claude/`, and `~/.claude/settings.json` into the private `~/.dotfiles-private/claude/`. Edit the repo path, not the symlink.
+- Ship every edit to `~/.dotfiles` or `~/.dotfiles-private` with `dotfiles commit -m "<message>" <paths>`, never with `git commit`, `git push` or `gh pr create`. Never switch the branch of a live checkout: its files are linked into `~`. For a worktree, add `--dir <worktree>`. Preview with `--dry-run`.
 - Derive the `gh` repo from `git remote get-url origin`; never guess owner/slug.
 
 ## Workflow Documentation
