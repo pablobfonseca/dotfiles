@@ -48,7 +48,7 @@ return {
     vim.api.nvim_buf_create_user_command(bufnr, "LspPyrightOrganizeImports", function()
       local params = {
         command = "pyright.organizeimports",
-        arguments = { vim.uri_from_bufnr(bufnr) },
+        arguments = { vim.uri.from_buf(bufnr) },
       }
 
       -- Using client.request() directly because "pyright.organizeimports" is private
