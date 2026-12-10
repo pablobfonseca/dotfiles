@@ -1,47 +1,52 @@
+local parsers = {
+  "bash",
+  "css",
+  "dockerfile",
+  "elm",
+  "gitcommit",
+  "go",
+  "haskell",
+  "html",
+  "http",
+  "javascript",
+  "json",
+  "lua",
+  "make",
+  "markdown",
+  "markdown_inline",
+  "ocaml",
+  "python",
+  "ruby",
+  "rust",
+  "toml",
+  "tsx",
+  "typescript",
+  "vim",
+  "vimdoc",
+  "yaml",
+}
+
 return {
   "nvim-treesitter/nvim-treesitter",
+  branch = "main",
+  lazy = false,
   build = ":TSUpdate",
-  event = { "BufReadPost", "BufNewFile" },
-  cmd = { "TSInstall", "TSUpdate", "TSUpdateSync" },
-  opts = {
-    ensure_installed = {
-      "css",
-      "dockerfile",
-      "elm",
-      "gitcommit",
-      "go",
-      "haskell",
-      "html",
-      "http",
-      "javascript",
-      "json",
-      "kulala_http",
-      "lua",
-      "make",
-      "markdown",
-      "markdown_inline",
-      "ocaml",
-      "python",
-      "ruby",
-      "rust",
-      "toml",
-      "tsx",
-      "typescript",
-      "vim",
-      "vimdoc",
-    },
-    highlight = {
-      enable = true,
-    },
-    indent = {
-      enable = true,
-    },
-    sync_install = false,
-    auto_install = true,
-    incremental_selection = {
-      enable = true,
-      keymaps = {},
-    },
-  },
-  main = "nvim-treesitter",
+  config = function()
+    require("nvim-treesitter").install(parsers)
+
+    vim.api.nvim_create_autocmd("FileType", {
+      group = vim.api.nvim_create_augroup("UserTreesitter", {}),
+      callback = function(args)
+        local lang = vim.treesitter.language.get_lang(args.match)
+        if not lang or not vim.treesitter.language.add(lang) then
+          return
+        end
+
+        vim.treesitter.start(args.buf, lang)
+        if vim.treesitter.query.get(lang, "indents") then
+          vim.bo[args.buf].indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
+        end
+      end,
+    })
+  end,
 }
