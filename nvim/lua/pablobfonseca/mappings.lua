@@ -46,7 +46,7 @@ set("v", "<", "<gv", { desc = "Indent left and reselect" })
 set("v", ">", ">gv", { desc = "Indent right and reselect" })
 
 -- Quick file navigation
-set("n", "<leader>e", ":Explore<cr>", { desc = "Open file explorer" })
+set("n", "<leader>e", "<cmd>Oil<cr>", { desc = "Open file explorer" })
 
 -- Better J behavior
 set("n", "J", "mzJ`z", { desc = "Join lines and keep cursor position" })
@@ -64,19 +64,3 @@ set("n", "<leader>cp", function()
   vim.fn.setreg("+", rel) -- use "*" if you prefer primary selection
   vim.notify("copied: " .. rel)
 end, { desc = "Copy relative file path" })
-
-set("n", "z=", function()
-  local suggestions = vim.fn.spellsuggest(vim.fn.expand "<cword>", 20)
-  if #suggestions == 0 then
-    vim.cmd "normal! z="
-    return
-  end
-
-  vim.ui.select(suggestions, {
-    prompt = "Spelling suggestions",
-  }, function(choice)
-    if choice then
-      vim.cmd("normal! ciw" .. choice)
-    end
-  end)
-end, { desc = "Spell suggestions" })

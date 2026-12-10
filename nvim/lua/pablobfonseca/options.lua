@@ -7,13 +7,14 @@ o.cursorline = true -- Highlight the current line
 o.wrap = true --  wrap lines
 o.linebreak = true -- break lines
 o.scrolloff = 10 -- Keep 10 lines above/below cursor
+o.scrolloffpad = 1 -- Keep that margin at the end of the file too
 o.scroll = 7 -- 7 lines scroll
 o.sidescrolloff = 8 -- Keep 8 columns left/right of cursor
 
 -- Format options
--- c: comments respect textwidth, q: format comments w/ gq, r: continue comments on enter,
--- n: indent past the formatlistpat, j: remove comment leader when joining
-o.formatoptions = "cqrnj"
+-- q: format comments w/ gq, n: indent past the formatlistpat,
+-- j: remove comment leader when joining
+o.formatoptions = "qnj"
 
 -- Indentation
 o.tabstop = 2 -- Tab width

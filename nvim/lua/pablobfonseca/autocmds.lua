@@ -5,14 +5,16 @@ local augroup = vim.api.nvim_create_augroup("UserConfig", {})
 vim.api.nvim_create_autocmd("TextYankPost", {
   group = augroup,
   callback = function()
-    vim.hl.on_yank()
+    vim.hl.hl_op()
   end,
 })
 
 -- prevent neovim from commenting next line
 vim.api.nvim_create_autocmd("FileType", {
-  pattern = "*",
-  command = "setlocal formatoptions-=cro",
+  group = augroup,
+  callback = function()
+    vim.opt_local.formatoptions:remove { "c", "r", "o" }
+  end,
 })
 
 -- Show cursorline only in active window
