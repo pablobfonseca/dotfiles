@@ -11,16 +11,9 @@ o.scroll = 7 -- 7 lines scroll
 o.sidescrolloff = 8 -- Keep 8 columns left/right of cursor
 
 -- Format options
-o.formatoptions = o.formatoptions
-  - "a" -- Auto formatting is BAD.
-  - "t" -- Don't auto format my code. I got linters for that.
-  + "c" -- In general, I like it when comments respect textwidth
-  + "q" -- Allow formatting comments w/ gq
-  - "o" -- O and o, don't continue comments
-  + "r" -- But do continue when pressing enter.
-  + "n" -- Indent past the formatlistpat, not underneath it.
-  + "j" -- Auto-remove comments if possible.
-  - "2" -- I'm not in gradeschool anymore
+-- c: comments respect textwidth, q: format comments w/ gq, r: continue comments on enter,
+-- n: indent past the formatlistpat, j: remove comment leader when joining
+o.formatoptions = "cqrnj"
 
 -- Indentation
 o.tabstop = 2 -- Tab width
