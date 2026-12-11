@@ -96,7 +96,7 @@ No second reviewer is dispatched after the fix pass: the rerun checks answer for
 
    If the plan came from a queue (queue form, or a plan whose frontmatter carries `queue:`/`queue_item:`), run `claudeos queue mark <project> <qN> --pr <url>` and `claudeos queue state <project> <qN> wip`. The queue should show in-flight work without waiting for a reconcile.
 
-5. **Run `/review-pr --apply --watch`** on the new PR. Its analysis verdicts gate what gets applied; its termination rules end the watch. A `Needs clarification` verdict is a stop-and-ask trigger, not something to guess through.
+5. **Run `/review-pr --apply --watch`** on the new PR. Its analysis verdicts gate what gets applied; its termination rules end the watch. A `Needs clarification` verdict is a stop-and-ask trigger, not something to guess through. Running it here is the ask to commit: commit each pass's fixes by the repo's conventions and run `git push -u origin HEAD` before replying to or resolving their threads. A push that is refused or rejected leaves those threads unreplied and unresolved and is a stop-and-ask (step 3); never force it.
 
    With the skip token `--no-self-review` in `$ARGUMENTS`, step 5 does not run at all and nothing in this session reviews the PR: a separate review job takes it. Go to step 6 once step 4 has opened the PR and, for a queue plan, run its `queue mark --pr` and `queue state wip`.
 
