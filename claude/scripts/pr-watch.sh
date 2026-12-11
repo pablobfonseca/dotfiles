@@ -2,7 +2,7 @@
 # Poll a PR and print one line per change, for /review-pr --watch's Monitor.
 #
 #   pr-watch.sh <owner/repo> <number> [--since <iso>] [--head <sha>]
-#               [--checks <pass|fail|pending>] [--ready-at <iso>] [--interval <s>]
+#               [--checks <pass|fail|pending|none>] [--ready-at <iso>] [--interval <s>]
 #
 # Events (stdout, one per line):
 #   push <sha>                       the head moved
@@ -12,7 +12,8 @@
 #   issue-comment-edit <login> <id> <updated_at>
 #                                    CodeRabbit edited an issue comment (it edits its
 #                                    rate-limit notice into its summary comment)
-#   checks <pass|fail|pending>       the CI aggregate changed
+#   checks <pass|fail|pending|none>  the CI aggregate changed; none is not a pass: no check
+#                                    is reported yet, or gh could not read them
 #   ready                            --ready-at has passed (printed once)
 #   closed <MERGED|CLOSED>           the PR is over; the script exits
 #   error <message>                  five polls in a row failed; the script exits 1
@@ -104,8 +105,8 @@ poll() {
 
   local buckets agg
   buckets=$(gh pr checks "$number" --repo "$repo" --json bucket --jq '[.[].bucket]' 2>/dev/null)
-  [ -n "$buckets" ] || buckets='[]'
-  if jq -e 'any(. == "fail" or . == "cancel")' <<<"$buckets" >/dev/null; then agg=fail
+  if [ -z "$buckets" ] || [ "$buckets" = '[]' ]; then agg=none
+  elif jq -e 'any(. == "fail" or . == "cancel")' <<<"$buckets" >/dev/null; then agg=fail
   elif jq -e 'any(. == "pending")' <<<"$buckets" >/dev/null; then agg=pending
   else agg=pass
   fi
