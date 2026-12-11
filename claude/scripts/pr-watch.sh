@@ -68,7 +68,7 @@ emit() {
 
 poll() {
   local view state sha
-  view=$(gh pr view "$number" --repo "$repo" --json state,headRefOid 2>/dev/null) || return 1
+  view=$(gh pr view "$number" --repo "$repo" --json state,headRefOid 2>"$work/err") || return 1
   state=$(jq -r .state <<<"$view")
   sha=$(jq -r .headRefOid <<<"$view")
   if [ "$state" != "OPEN" ]; then
@@ -82,11 +82,11 @@ poll() {
 
   local reviews comments issues
   reviews=$(gh api "repos/$repo/pulls/$number/reviews?per_page=100" --paginate \
-    --jq '.[] | select(.submitted_at != null) | "\(.id)\t\(.submitted_at)\t\(.user.login)\t\(.commit_id)"') || return 1
+    --jq '.[] | select(.submitted_at != null) | "\(.id)\t\(.submitted_at)\t\(.user.login)\t\(.commit_id)"' 2>"$work/err") || return 1
   comments=$(gh api "repos/$repo/pulls/$number/comments?per_page=100" --paginate \
-    --jq '.[] | select(.in_reply_to_id == null) | "\(.id)\t\(.created_at)\t\(.user.login)\t\(.path)"') || return 1
+    --jq '.[] | select(.in_reply_to_id == null) | "\(.id)\t\(.created_at)\t\(.user.login)\t\(.path)"' 2>"$work/err") || return 1
   issues=$(gh api "repos/$repo/issues/$number/comments?per_page=100" --paginate \
-    --jq '.[] | "\(.id)\t\(.created_at)\t\(.user.login)\t\(.updated_at)"') || return 1
+    --jq '.[] | "\(.id)\t\(.created_at)\t\(.user.login)\t\(.updated_at)"' 2>"$work/err") || return 1
 
   local id at login rest updated
   while IFS=$'\t' read -r id at login rest; do
@@ -129,7 +129,7 @@ while true; do
   else
     failures=$((failures + 1))
     if [ $failures -ge 5 ]; then
-      echo "error gh failed $failures polls in a row"
+      echo "error gh failed $failures polls in a row: $(head -n 1 "$work/err")"
       exit 1
     fi
   fi
