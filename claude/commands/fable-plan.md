@@ -124,7 +124,7 @@ What the vault says: <projects/<project>.md, the Problem and Current state secti
 Notes already read: <one path per line, with one sentence on what it settles>
 Related open items: <qN: text, one per line, or "none">
 
-Answer in under 400 words: (1) the approach, (2) the files or surfaces it touches, (3) the trade-offs, (4) what you would reject and why. Answer only. Do not modify any files.
+Your answer is read side by side with the other seats', so give only what decides the question: (1) the approach, (2) the files or surfaces it touches, (3) the trade-offs, (4) what you would reject and why. Answer only. Do not modify any files.
 ```
 
 In plain form the first line is `Task: <the description verbatim>`, the two vault lines are omitted, and the related items are whatever step 3's equivalent read found, or `none`.
