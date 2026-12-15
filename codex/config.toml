@@ -1,6 +1,5 @@
 # User-level Codex defaults managed from ~/.dotfiles/codex.
 
-model = "gpt-6.1-sol"
 model_reasoning_effort = "medium"
 model_verbosity = "low"
 personality = "pragmatic"
@@ -42,7 +41,7 @@ screen_reader_detection_done = true
 [tui.model_availability_nux]
 "gpt-5.5" = 4
 gpt-6-astra = 3
-"gpt-6.1-sol" = 3
+"gpt-6.1-sol" = 4
 
 [plugins."github@openai-curated"]
 enabled = true
