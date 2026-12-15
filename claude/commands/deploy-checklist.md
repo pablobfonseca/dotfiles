@@ -27,7 +27,7 @@ With no specifics file, every section is absent and the generic checklist prints
 
 ## Steps
 
-1. **Project, brief, then the qa: follow-ups.** Run this block verbatim as one Bash call:
+1. **Project, brief, then the qa: follow-ups.** First check the argument. On the block's `claudeos deploy brief` line, the text between `"$P"` and the closing `)` is the argument this command was given. It is nothing, or one PR number that matches `^[0-9]+$`. Anything else is no argument this command takes: print `deploy-checklist takes one PR number, or nothing`, run no command and end. Then run this block verbatim as one Bash call:
 
    ```bash
    root=$(git rev-parse --show-toplevel) || exit 1
