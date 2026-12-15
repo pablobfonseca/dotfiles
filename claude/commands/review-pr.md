@@ -41,9 +41,11 @@ Parse `$ARGUMENTS`:
 
 5. **Check CI.** `gh pr checks <number>` — record pass / fail / pending per check. A failing or pending check means the PR is not mergeable yet, whatever the comment threads say.
 
+   Then read the base conflict state: `gh pr view <number> --json mergeable,baseRefName`. On `UNKNOWN`, read it once more at the end of the pass and take that answer. `CONFLICTING` means the PR is not mergeable, whatever CI and the threads say: report `Conflicts with <baseRefName>` in the summary. Never resolve the conflict here. A `/batch-run` row gets its own conflicts job once the review ends, so the conflict is not a leftover.
+
 6. **Report.** Output a per-comment breakdown, then a short summary including the CI status. By default do NOT edit any files or push commits — recommend actions and wait for the user to decide what to apply. If `--apply` is set, continue to **Apply mode**.
 
-   **Mergeable verdict:** the PR is mergeable when all CI checks pass and no thread is left at `Agree` or `Needs clarification` unaddressed (a deferred `Agree` thread counts as addressed — see Apply mode). When it is, end the summary with:
+   **Mergeable verdict:** the PR is mergeable when all CI checks pass, step 5's `mergeable` is not `CONFLICTING`, and no thread is left at `Agree` or `Needs clarification` unaddressed (a deferred `Agree` thread counts as addressed — see Apply mode). When it is, end the summary with:
 
    ```
    Mergeable. Merge it, then /sync <project> — or it reconciles on your next /queue.
