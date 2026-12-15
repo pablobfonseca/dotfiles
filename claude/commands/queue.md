@@ -7,12 +7,12 @@ Groom `projects/$ARGUMENTS/Queue.md`. The vault is `~/obsidian/SecondBrain`; eve
 
 ## How to work (read before anything)
 
-You are the judgment half of grooming; every mechanical step already ran. Rules that keep a weaker session from doing damage:
+You are the judgment half of grooming; every mechanical step already ran. Every write below is a commit, pushed at once to the queue that is the user's record of their work, so these rules hold on every groom:
 
 - **Never reword a line into something more abstract.** Append markers (`#tag`, `~size`, `→ question`) with `claudeos queue edit`; leave the user's words. A groomed line is *more* specific, never less.
 - **When unsure, do less.** Unsure whether an Inbox line is work → leave it in the Inbox. Unsure of a size after the code read (section 3) → `~M`. Unsure whether two lines are one deliverable → leave both and say so in the report. Unsure whether an item shipped → leave it open and flag the evidence.
 - **Cite or do not rank.** Every line of the `> proposed:` blockquote names the note, plan, PR or incident that justifies it. A rank you cannot cite goes at the bottom with "no note supports this".
-- **One write per change, through `claudeos queue`.** `add`, `stamp`, `state`, `lane`, `mark` for single lines; `edit begin` / `edit commit -m` only for splits, merges, rewording markers and the blockquote. Never open the vault's Queue.md.
+- **One write per change, through `claudeos queue`.** `add`, `stamp`, `state`, `lane`, `mark`, `ship` for single lines; `edit begin` / `edit commit -m` only for splits, merges, rewording markers and the blockquote. Never open the vault's Queue.md.
 - **Report in the fixed shape of section 6**, nothing else appended.
 - **Pass text arguments in single quotes, never double.** Bash expands backticks, `$` and `!` inside double quotes, so an Inbox line holding one stops matching byte for byte or runs a command. Nothing expands inside single quotes; a `'` in the text is written `'\''`, or the text goes in a scratchpad file passed as `"$(cat <file>)"`. `<raw>` is the decoded JSON string from `claudeos inbox list`, not its printed spelling: the list escapes `"` as `\"` and `\` as `\\`.
 
@@ -75,11 +75,9 @@ A triage answer that disagrees with the line's current marker is reported as a d
 
 How to write: single-line changes use the atomic subcommands (`state`, `lane`, `mark`, `add`); anything free-form — splits, rewording, merges, the `> proposed:` blockquote — goes through `claudeos queue edit $ARGUMENTS begin`, editing the printed file, then `claudeos queue edit $ARGUMENTS commit -m '<what changed>'`.
 
-Do not reword a line into something more abstract than the user wrote. Precision is the point; a groomed line should be *more* specific, never less.
-
 ## 4. Detect what is already done
 
-For each open line, check the notes for evidence it shipped (a plan marked complete, an incident closed, an issue referenced as merged). If the evidence is solid, move it to `## Shipped` as `- [x]` and say why. If it is suggestive but not conclusive, leave it open and flag it in your report — do not guess a completion.
+For each open line, check the notes for evidence it shipped (a plan marked complete, an incident closed, an issue referenced as merged). The evidence is solid when a note names this item (its `^qN`, its `(#N)` or its plan) and says the work is finished and merged. Then run `claudeos queue ship $ARGUMENTS <qN>`, which sets the line done and moves it to `## Shipped` in one commit, and say why in the report. Anything less is suggestive: the code looks as the line asks, a note says the work was planned or started, a PR is open, or a similar item shipped. Leave such a line open and flag the evidence in your report. Do not guess a completion.
 
 ## 5. Propose the next 5
 
@@ -87,7 +85,7 @@ Replace the `> proposed:` blockquote under `## Ready`, directly below the headin
 
 Then run `claudeos queue parallel $ARGUMENTS <the five ids, in rank order>` and append its `line` value verbatim as the blockquote's last line (`> parallel: …`): ` · ` separates tracks that run side by side, ` → ` says an item runs after the one before it (they share a named file, or one names the other), and `unknown:` lists items whose line and plan name no file, which is a reason to name one in the line, not a licence to call them independent. The command reads the local checkout and writes nothing; when it exits non-zero, append nothing and name the refusal in the report. Never edit the line by hand: a track you disagree with is a file the item's line should name.
 
-Then work out what a batch run would take of the five, for the report (section 6). It writes nothing and adds no line to the blockquote. The rules are `/batch-run`'s own and are not repeated here: read `~/.claude/commands/batch-run.md`, its opening paragraph and its section 2, then follow these batch steps:
+Then work out what a batch run would take of the five, for the report (section 6). It writes nothing and adds no line to the blockquote. The rules are `/batch-run`'s own and are not repeated here: read `~/.claude/commands/batch-run.md`, from the heading `## 2. Preflight` to the line before the heading `### Acts`, and nothing else of that file, which is about 54 KB. That range holds the three reads and the two verdict headings, `### Left out, whatever else holds` and `### Decided per item`. Search the file for the lines `## 2. Preflight` and `### Acts`, then read from the first to the line before the second. Then follow these batch steps:
 
 1. First, when the project name does not match `^[A-Za-z0-9_-]+$`, the block is `Batch: not suggested, the project name is one /batch-run refuses`, and nothing below runs, including any read of `projects/$ARGUMENTS/batches/`. Then, when the parallel command exited non-zero, the block is `Batch: not checked: no parallel line`. Then, when a ledger in `projects/$ARGUMENTS/batches/` says `status: running`, the whole block is one line, `Batch: a run is already going (<ledger file name>), nothing suggested`, where, when the whole name taken as one string does not match `^[A-Za-z0-9_.-]+$`, `(unnamed)` replaces the whole parenthetical, giving `Batch: a run is already going (unnamed), nothing suggested`: that command resumes a running ledger before it reads its arguments. Each of these three ends the steps.
 2. Run section 2's three reads as written there, with `$ARGUMENTS` as the project. A non-zero exit of any: the block is `Batch: not checked: <its stderr line>`, where that line is the first non-empty line of the failing read's stderr. When that line as a whole does not match `^[A-Za-z0-9_.-]+$`, or stderr is empty, the block is `Batch: not checked: see the exit code`.
