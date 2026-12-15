@@ -90,7 +90,7 @@ Each hypothesis must be **falsifiable**: state the prediction it makes.
 
 If you cannot state the prediction, the hypothesis is a vibe — discard or sharpen it.
 
-**Show the ranked list to the user before testing.** They often have domain knowledge that re-ranks instantly ("we just deployed a change to #3"), or know hypotheses they've already ruled out. Cheap checkpoint, big time saver. Don't block on it — proceed with your ranking if the user is AFK.
+**Print the ranked list, then start testing in the same turn.** The user often has domain knowledge that re-ranks it instantly ("we just deployed a change to #3"), or knows a hypothesis is already ruled out, so the list goes on screen before the first probe. Do not wait for an answer and do not ask whether to go on. Start with the first hypothesis, and re-rank when the user replies.
 
 ## Phase 4 — Instrument
 
