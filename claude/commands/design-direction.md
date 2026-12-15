@@ -39,7 +39,7 @@ Choose the screen every artboard draws:
 - Root file, existing project: the screen the app opens on, with its real content.
 - Root file, new project: the screen the note's `## Problem` and `## Current state` say the first version proves.
 
-Draft three directions, lettered A, B and C. Each has a name of two or three words, one sentence of what it feels like, a display, a body and a data font (Google Fonts or system fonts only), a ground colour, an ink colour, at most two accents, a radius and a density. Text on its ground has a contrast of at least 4.5:1.
+Before drafting, read **Refuse** in `~/.claude/docs/ui-craft.md`. No direction, and no artboard section 3 draws from one, uses a pattern that list names, unless the user asks for it by name. Draft three directions, lettered A, B and C. Each has a name of two or three words, one sentence of what it feels like, a display, a body and a data font (Google Fonts or system fonts only), a ground colour, an ink colour, at most two accents, a radius and a density. Text on its ground has a contrast of at least 4.5:1.
 
 - Existing project: A is named `Current, tidied`. It keeps the fonts and colours that screen already uses, set on one spacing scale and one radius scale. B and C are departures.
 - New project: all three are fresh.

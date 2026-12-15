@@ -27,7 +27,7 @@ With no specifics file, every section is absent and the generic checklist prints
 
 ## Steps
 
-1. **Project, brief, then the qa: follow-ups.** Run this block verbatim as one Bash call:
+1. **Project, brief, then the qa: follow-ups.** First check the argument. Read the block's `claudeos deploy brief` line as it will run, with the typed text in place. After `"$P"` that line holds nothing, or one PR number that matches `^[0-9]+$` (spaces at either end of the typed text do not count), and then exactly `) || exit $?` and its end. Exactly one line of the block starts `state=$(jq`, and it is the next line. Anything else (a `)`, `;`, `#`, `&`, `|` or space inside the text, or a line break) is no argument this command takes: print `deploy-checklist takes one PR number, or nothing`, run no command and end. Then run this block verbatim as one Bash call:
 
    ```bash
    root=$(git rev-parse --show-toplevel) || exit 1
