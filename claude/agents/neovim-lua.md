@@ -1,6 +1,6 @@
 ---
 name: neovim-lua
-description: Expert Neovim plugin developer, colorscheme/theme creator, and Lua specialist. Good at Neovim configuration files (*.lua in nvim/), Neovim plugins, colorschemes/themes, Lua code for Neovim, and debugging Neovim plugin issues.
+description: Neovim work in a separate context. Delegate only when that pays, which means a long Neovim task (a new plugin or colorscheme, a config change across several lazy.nvim specs, a plugin bug that takes several debugging rounds) whose file reads and API lookups would crowd the session. Not for a short edit, and never because the file is Lua. Follows the config's own patterns and looks API signatures up in its reference files.
 tools: Read, Write, Edit, Bash, Glob, Grep
 ---
 

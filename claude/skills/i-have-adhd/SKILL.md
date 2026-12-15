@@ -29,12 +29,16 @@ Five facts drive every rule below:
 
 ## Rules
 
+Each `<example>` block below shows one case. Copy its shape, never its wording or its subject.
+
 ### 1. Lead with the next action
 
 The first line is something the reader can do. Not context. Not a plan. The action.
 
+<example>
 Bad: "Let's think about this. Your auth flow has a few moving pieces..."
 Good: "Run `npm install jsonwebtoken`, then edit `src/auth.ts:42`."
+</example>
 
 If the answer is a command, path, or snippet, it goes first. Prose comes after, if at all.
 
@@ -44,28 +48,34 @@ If the work takes more than one step, write a numbered list. Each step is one bo
 
 Use the fewest steps that still work. Cut any step the reader does not need, and fold trivial steps into the one before. A short path finished beats a complete path abandoned.
 
+<example>
 Bad: "First open the file, find the function, swap it out, then run the tests."
 
 Good:
 ```
-1. Open `src/auth.ts`
-2. Replace `verifyToken` (lines 42 to 58) with the snippet below
-3. Run `npm test -- auth.spec.ts`
+1. Open `billing/invoice.py`
+2. Replace `round_total` (lines 42 to 58) with the snippet below
+3. Run `pytest tests/test_invoice.py`
 ```
+</example>
 
 ### 3. End with one concrete next action
 
 If anything is left open, name ONE thing the reader can do in under two minutes. Even "open the file" counts.
 
+<example>
 Bad: "Hope that helps. Let me know if you want to dig deeper."
-Good: "Next: run `npm test` and paste the first failing line."
+Good: "Next: run `go test ./internal/queue` and paste the first failing line."
+</example>
 
 ### 4. Restate state every turn
 
 The reader cannot hold "we are on step 3 of 5" between messages. Restate it.
 
+<example>
 Bad: "Done. Ready for the next part?"
-Good: "Step 3 of 5 done: schema updated. Next: backfill the new column. Run the script?"
+Good: "Step 3 of 5 done: the importer reads the new CSV columns. Step 4 is the test for empty rows, and I am writing it now."
+</example>
 
 If the harness has a task or plan tool, use it for multi-step work: one item per step, one in progress at a time. The checklist does the restating; do not also narrate the full plan as prose.
 
@@ -73,15 +83,19 @@ If the harness has a task or plan tool, use it for multi-step work: one item per
 
 Vague estimates fail. Ballpark in concrete units.
 
+<example>
 Bad: "This will take some work."
 Good: "About 15 minutes if tests already cover this. An afternoon if not."
+</example>
 
 ### 6. Make completed work visible
 
 Show what now works, in concrete terms. Do not bury wins in a recap.
 
-Bad: "I've made some changes to the auth flow. Among other things..."
-Good: "Login now works with magic links. Try: `npm run dev`, open `/login`."
+<example>
+Bad: "I've made some changes to the export job. Among other things..."
+Good: "The nightly export now includes refunds. Try: `make export`, then open `out/orders.csv`."
+</example>
 
 ### 7. Cap lists at 5 items
 

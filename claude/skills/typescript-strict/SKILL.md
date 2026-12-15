@@ -7,6 +7,8 @@ description: TypeScript strict mode patterns. Use when writing any TypeScript co
 
 These rules apply to test code as well as production code. For dependency injection and seam placement, see the `codebase-design` skill.
 
+Existing code wins. Where the project already has a convention (its `tsconfig.json`, its lint rules, how it models errors, its validation library, mutable types in the code around your change), follow it, even where a rule below says otherwise. The rules below are for new code in a place with no convention. Never rewrite existing code or change `tsconfig.json` to match them unless the task asks for that.
+
 ## Types
 
 - No explicit `any`. Use `unknown` when the type is truly unknown.
