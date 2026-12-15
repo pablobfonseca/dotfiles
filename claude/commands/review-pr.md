@@ -64,7 +64,7 @@ For each thread:
 > <comment (trimmed)>
 
 Concern: <one line>
-Analysis: <your reasoning against the actual code>
+Analysis: <what the code shows, with file and line>
 Verdict: <Agree | Partially agree | Disagree | Needs clarification> — <why>
 Suggested action: <what you'd do, or "none">
 ```
