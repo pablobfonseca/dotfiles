@@ -11,7 +11,7 @@ return {
       desc = "Open request scratchpad",
     },
     {
-      "<C-c><C-c>",
+      "<leader>rr",
       function()
         require("kulala").run()
       end,
