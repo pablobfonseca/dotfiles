@@ -72,8 +72,8 @@ The first line is the disposition. The word is derived, never felt:
 
 Then, for `craft` and `design`:
 
-- At most 8 finding lines, the most severe first, each exactly `<ID> | P<0-3> | <route> at <390|1440> | <what is wrong, with the selector and the measured value> | <the fix, in one sentence>`.
-- `more: <N>` when findings were left off the list, with N their count.
+- One finding line per finding, the most severe first, and never drop one for low confidence. Every P0, P1 and P2 finding is listed; of the P3 findings, at most 8. Each line is exactly `<ID> | P<0-3> | <route> at <390|1440> | <what is wrong, with the selector and the measured value> | <the fix, in one sentence> | Confidence: <confirmed|likely|unsure>`. `confirmed`: a measured value or a screenshot shows the defect. `likely`: the capture points to it, and a state, a width or an interaction was not captured. `unsure`: a suspicion the capture did not settle. A `likely` or `unsure` line says in its fourth part what was not captured.
+- `more: <N>` when P3 findings were left off the list, with N their count.
 - `keep: <one sentence naming what is good on these screens and must survive the fixes>`.
 
 For `verdict`:
