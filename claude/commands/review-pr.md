@@ -16,7 +16,7 @@ Parse `$ARGUMENTS`:
 ## Steps
 
 1. **Resolve the PR.**
-   - If `$ARGUMENTS` is given, use that PR number.
+   - If `$ARGUMENTS` holds a PR number, use it.
    - Otherwise: `gh pr view --json number,headRefName,title,url` to find the PR for the current branch. If none exists, stop and tell the user.
    - **Session worktree.** This bullet applies when `CLAUDEOS_JOB_ID` is set, the session is in a linked worktree (`git rev-parse --path-format=absolute --git-dir --git-common-dir` prints two different lines) and `git branch --show-current` prints a name starting `worktree-`, or prints nothing because an earlier pass detached it; any other session skips it. Claude Code made that worktree from the default branch, and another worktree may hold the PR's head branch, so the code to read and fix is the PR head, checked out detached, and the head branch is never switched to. Write every command as one plain call and install dependencies before the first commit, both as `/implement-plan` step 2 says for a linked worktree. At the start of every pass, with or without `--apply`:
      - `gh pr view <number> --json headRefName,baseRefName,isCrossRepository`. Stop the session with one line naming the reason when the PR is cross-repository (`head of #<number> is not on origin`), when `headRefName` does not match `^[A-Za-z0-9._][A-Za-z0-9._/-]*$`, or when it names a protected or shared branch: `master`, `main`, `production`, `develop`, `staging`, a name starting `release/`, the repo's default branch (`git symbolic-ref --short refs/remotes/origin/HEAD`) or the PR's base branch. The rule only ever writes to the PR's own head branch.
@@ -29,10 +29,10 @@ Parse `$ARGUMENTS`:
    - Group replies (`in_reply_to_id`) under their parent so each thread is analysed as one conversation.
 
 3. **Fetch CodeRabbit review-body findings.** CodeRabbit puts some findings only in its review bodies, never as inline comments:
-   - `gh api "repos/{owner}/{repo}/pulls/<number>/reviews" --paginate`, filter `user.login` containing `coderabbit`.
+   - `gh api "repos/{owner}/{repo}/pulls/<number>/reviews" --paginate`, filter `user.login` equal to `coderabbitai[bot]`.
    - Each body starts with `Actionable comments posted: N`. Extract findings from collapsed `<details>` sections such as `🧹 Nitpick comments`, `⚠️ Outside diff range comments`, and `♻️ Duplicate comments` — each entry names a file, line range, and concern. Treat each as a thread authored by `coderabbitai[bot]`.
    - Ignore housekeeping sections (`📥 Commits`, `📒 Files selected`, `ℹ️ Review info`, `⚙️ Run configuration`, `🪄 Autofix`, `🤖 Prompt for all review comments with AI agents`) and CodeRabbit's walkthrough/summary issue comment.
-   - Skip nothing silently: if there are zero inline comments and zero body findings, say so and stop (a standalone run without `--watch` opens that message with `Review ended: single pass`).
+   - Skip nothing silently: if there are zero inline comments and zero body findings, say so. Without `--watch`, stop there (a standalone run opens that message with `Review ended: single pass`). With `--watch`, skip step 4 and go on with steps 5 and 6 and the pass-end rule.
 
 4. **Analyse each comment thread.** For every thread, read the actual code at `path` around the referenced line (use Read/Grep — don't rely only on the `diff_hunk`). When the thread or its fix turns on who calls or uses a symbol (a changed signature, a deletion, a claim that nothing else uses it), find the uses as `~/.claude/docs/lsp-blast-radius.md` says before judging. Then judge:
    - **What is it asking for?** Restate the concern in one line.
@@ -142,7 +142,7 @@ The tools: `Monitor` arms the script, `TaskStop` stops it. When either is deferr
 Guardrails:
 - Only act on comments not already handled in a previous pass (track comment IDs already analysed / applied).
 - A bot reply inside a thread you already replied to is not a new comment: ignore it unless it raises a claim the thread has not covered. Never reply to a bot reply that only acknowledges, restates, or asks a question — that starts a ping-pong.
-- Stop the watch with a status opening `Review ended: pass cap` (and the `Leftovers:` line) if a bot still has an unresolved, unhandled thread, or hasn't reviewed the latest push, after a reasonable number of passes (e.g. 12), rather than running indefinitely. The cap counts passes only: a re-arm on expiry, a `push` or `checks` event and a `ready_at` wait count nothing, because the monitor already bounds them, and neither does a pass run on an `issue-comment-edit` line that arrived alone, because CodeRabbit rewrites its summary comment several times per review and those passes would spend the cap on its progress updates. Those uncounted edit passes have a ceiling of their own: after 30 in one watch, every further one counts toward the cap. A declined thread, or one left unapplied under Apply mode's session-worktree limits, counts as handled for this cap even after the bot replies in it — the bullet above already forbids answering that reply.
+- Stop the watch with a status opening `Review ended: pass cap` (and the `Leftovers:` line) if a bot still has an unresolved, unhandled thread, or hasn't reviewed the latest push, after 12 passes. The cap counts passes only: a re-arm on expiry, a `push` or `checks` event and a `ready_at` wait count nothing, because the monitor already bounds them, and neither does a pass run on an `issue-comment-edit` line that arrived alone, because CodeRabbit rewrites its summary comment several times per review and those passes would spend the cap on its progress updates. Those uncounted edit passes have a ceiling of their own: after 30 in one watch, every further one counts toward the cap. A declined thread, or one left unapplied under Apply mode's session-worktree limits, counts as handled for this cap even after the bot replies in it — the bullet above already forbids answering that reply.
 - Two `error` events in a row (ten failed polls) mean `gh` is broken, not the PR: stop the watch and report it, opening `Review ended: gh error`, instead of re-arming.
 
 ## Pause and resume
