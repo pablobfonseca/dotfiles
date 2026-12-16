@@ -45,6 +45,7 @@ brew "fnm"
 brew "deno"
 brew "ffmpeg"
 brew "yt-dlp"
+brew "git-delta"
 
 cask "1password"
 cask "docker"
