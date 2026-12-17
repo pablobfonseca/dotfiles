@@ -9,6 +9,7 @@ approval_policy = "on-request"
 web_search = "disabled"
 
 project_doc_max_bytes = 65536
+project_doc_fallback_filenames = ["CLAUDE.md"]
 tool_output_token_limit = 20000
 
 notify = ["/Users/pablobfonseca/.codex/computer-use/Codex Computer Use.app/Contents/SharedSupport/SkyComputerUseClient.app/Contents/MacOS/SkyComputerUseClient", "turn-ended"]
