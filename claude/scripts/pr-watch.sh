@@ -13,7 +13,8 @@
 #                                    CodeRabbit edited an issue comment (it edits its
 #                                    rate-limit notice into its summary comment)
 #   checks <pass|fail|pending|none>  the CI aggregate changed; none is not a pass: no check
-#                                    is reported yet, or gh could not read them
+#                                    is reported yet, every check was skipped or neutral,
+#                                    or gh could not read them
 #   ready                            --ready-at has passed (printed once)
 #   closed <MERGED|CLOSED>           the PR is over; the script exits
 #   error <message>                  five polls in a row failed; the script exits 1
@@ -108,7 +109,8 @@ poll() {
   if [ -z "$buckets" ] || [ "$buckets" = '[]' ]; then agg=none
   elif jq -e 'any(. == "fail" or . == "cancel")' <<<"$buckets" >/dev/null; then agg=fail
   elif jq -e 'any(. == "pending")' <<<"$buckets" >/dev/null; then agg=pending
-  else agg=pass
+  elif jq -e 'any(. == "pass")' <<<"$buckets" >/dev/null; then agg=pass
+  else agg=none
   fi
   if [ -n "$checks" ] && [ "$agg" != "$checks" ]; then
     echo "checks $agg"
