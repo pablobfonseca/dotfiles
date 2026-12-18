@@ -84,7 +84,7 @@ The item's size picks the plan's shape. Queue form: the `size` key of `claudeos 
 - **Goal:** one sentence of observable behaviour. Under it, step 6's `**Objection:**` line (after `**Launch notes:**` when both exist; none under `--auto`); neither line counts toward the 60-line cap.
 - **Approach:** two to four sentences: what changes, in which files and functions by name, what stays untouched and why.
 - **Stop and ask:** only triggers specific to this item; omit the section when there are none, `/implement-plan`'s defaults stand.
-- **Decisions (auto)** under `--auto` and **Council** under `--council`, exactly as those sections require.
+- **Decisions (auto)** under `--auto`, **Council** under `--council` and **Critics** under `--critics`, exactly as those sections require.
 - **Related queue items**, exactly as step 6 requires.
 - `## Post-deploy`, exactly as step 6 requires; its lines do not count toward the 60-line cap.
 - One `### Task N: <deliverable>` heading per commit, each holding one `- [ ]` line per deliverable: the code change by file and function name, the test by name and the assertion it makes, the spec, decision, handbook or changelog edit by file and section. The executor writes the code, the test and the wording.
@@ -148,19 +148,21 @@ In plain form a `<task>` tag holding the description verbatim takes the place of
 **The chair.** Read every answer, then write the council block: a table ranked by this session, one row per seated seat, the pick, the dissent.
 
 ```
-| Seat | Position | Rank |
-|---|---|---|
-| Gemini | <one line> | 2 |
-| Codex | <one line> | 1 |
-| Claude | <one line> | 3 |
+| Seat | Position | Rank | Taken |
+|---|---|---|---|
+| Gemini | <one line> | 2 | <what the pick took, at most ten words> |
+| Codex | <one line> | 1 | <what the pick took, at most ten words> |
+| Claude | <one line> | 3 | nothing |
 
 **Chair's pick:** <the recommendation, with the reasoning in two or three sentences>
 **Dissent:** <the strongest position the pick rejects, and why it lost>
 ```
 
+Taken is what the pick took from that seat, in at most ten words, or `nothing`.
+
 Attended, that block opens step 5: present it, then ask the usual questions from there; the user, not the chair, settles the design. Under `--auto` nothing is presented and the pick becomes the **Decisions (auto)** entries, each naming the seat it came from. Either way the block is written into the plan under a `## Council` heading, placed above **Related queue items**, so the user can see what was rejected before the implement lands.
 
-**An empty or broken seat.** A seat that errors, times out or returns nothing is listed in the table as `absent: <reason>` with no rank. Quorum is two answered seats when three sit, otherwise every seated seat: chair as usual. Below quorum: say `council: design round skipped, <n> of <m> seats answered` in one line, write no `## Council` section, and brainstorm as without the flag.
+**An empty or broken seat.** A seat that errors, times out or returns nothing is listed in the table as `absent: <reason>` with no rank and Taken `-`. Quorum is two answered seats when three sit, otherwise every seated seat: chair as usual. Below quorum: say `council: design round skipped, <n> of <m> seats answered` in one line, write no `## Council` section, and brainstorm as without the flag.
 
 ## --critics
 
@@ -179,6 +181,8 @@ Bare `--critics` runs the critics as `general-purpose` agents. Effort is not uni
 `--critics=<oracle>` (`gemini`, `codex`, or `agy`) runs the same three critics through that external CLI instead, for a cold read from a differently trained model. Use the oracle-mode (read-only) invocation from `~/.claude/commands/ask-<oracle>.md` and compose each prompt per `~/.claude/docs/oracle-agents.md`: the critic brief, the plan path, the repo root, and "Answer only. Do not modify any files." Run the three as parallel Bash calls with a 600000ms timeout. Drop the `ultrathink` keyword; it means nothing outside Claude.
 
 Triage each finding: fix the plan, or move the decision to the stop-and-ask list. Never silently drop one — a finding you disagree with on substance goes to the user with your reasoning. If triage forced structural changes (phases added, reordered, or rewritten), rerun the cold executor once on the new version; cosmetic fixes don't warrant a rerun.
+
+Write the triage into the plan as a `## Critics` section, placed above **Related queue items** (after `## Council` when both exist): a table `| Seat | Finding | Outcome |`, one row per finding. Seat is `Cold executor`, `Reality checker` or `Scope skeptic`, plus ` (<oracle>)` under `--critics=<oracle>`. Finding is one line in your words. Outcome is `fixed`, `stop-and-ask`, `rejected: <why>` or `user: <ruling>`. A seat with no findings gets one row whose Finding is `none` and whose Outcome is `-`; a seat that failed gets one row whose Outcome is `absent: <reason>`. Under `--auto`, a `rejected` row also goes to **Decisions (auto)**, as that section says. When the round is skipped (the overkill question below, answered no), write no `## Critics` section.
 
 If the plan came out at one or two mechanical phases, say the review round is overkill for it and ask before spending the tokens.
 
