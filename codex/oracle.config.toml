@@ -1,0 +1,5 @@
+# Profile for the oracle runs (/ask-codex, /fable-plan --council and --critics).
+# `codex exec -p oracle` layers it on config.toml. Keep it to these two keys.
+
+model = "gpt-6.3-astra"
+model_reasoning_effort = "high"

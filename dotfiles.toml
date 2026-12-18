@@ -58,6 +58,7 @@ name = "codex"
 links = [
   { src = "codex/AGENTS.md", dest = "~/.codex/AGENTS.md" },
   { src = "codex/config.toml", dest = "~/.codex/config.toml" },
+  { src = "codex/oracle.config.toml", dest = "~/.codex/oracle.config.toml" },
   { src = "codex/rules/default.rules", dest = "~/.codex/rules/default.rules" },
   { src = "codex/skills", dest = "~/.codex/skills", children = true },
 ]
