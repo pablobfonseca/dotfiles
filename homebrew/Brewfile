@@ -48,6 +48,7 @@ brew "yt-dlp"
 brew "git-delta"
 
 cask "1password"
+cask "1password-cli"
 cask "docker"
 cask "homerow"
 cask "notion"
