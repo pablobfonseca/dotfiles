@@ -7,7 +7,7 @@ ultrathink
 
 ## Task
 
-Read `~/.claude/commands/fable-plan.md` and follow it exactly, with the deltas below. Do not restate or improvise its steps; that file is the single authority for the planning flow.
+Read `~/.claude/commands/fable-plan.md` with the Read tool, never with a Bash command, and follow it exactly, with the deltas below. Do not restate or improvise its steps; that file is the single authority for the planning flow.
 
 ## Deltas
 
