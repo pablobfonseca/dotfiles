@@ -50,6 +50,7 @@ links = [
   { src = "claude/commands", dest = "~/.claude/commands" },
   { src = "claude/docs", dest = "~/.claude/docs" },
   { src = "claude/hooks", dest = "~/.claude/hooks" },
+  { src = "claude/scripts", dest = "~/.claude/scripts" },
   { src = "claude/skills", dest = "~/.claude/skills" },
 ]
 
