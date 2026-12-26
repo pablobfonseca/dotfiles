@@ -7,7 +7,3 @@ windows:
       root: ~/code/claudeos
       panes:
         - claudeos
-  - lazyactions:
-      layout: main-vertical
-      panes:
-        - lazyactions
